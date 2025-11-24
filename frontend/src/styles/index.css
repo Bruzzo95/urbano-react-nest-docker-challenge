@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #c1292e;
+  --brand-background: #ffffff;
+  --brand-active: #c1292e;
+  --brand-header-background: #e2e1e1;
+
+  --primary-red: #c1292e;
+  --red-hover: #a32024;
+
+  --primary-white: #ffffff;
+  --white-hover: #f2f2f2;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  body {
+    background: var(--brand-background);
+    font-family: 'Roboto', 'Helvetica', 'Helvetica Neue', 'Nunito Sans', sans-serif;
+  }
+
+  h1 {
+    @apply text-2xl;
+  }
+  h2 {
+    @apply text-xl;
+  }
+  h3 {
+    @apply text-lg;
+  }
+  a {
+    @apply underline;
+    color: var(--brand-primary);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply p-3 rounded-md focus:outline-none text-white transition-all focus:ring disabled:opacity-50;
+    background: var(--brand-primary);
+  }
+  .btn:hover {
+    background: var(--brand-active);
+  }
+
+  .btn.danger {
+    background: var(--primary-red);
+  }
+  .btn.danger:hover {
+    background: var(--red-hover);
+  }
+
+  .input {
+    @apply rounded-md border-gray-300 transition-colors disabled:opacity-50;
+    background: var(--primary-white);
+  }
+  .input:focus {
+    @apply ring;
+    border-color: var(--brand-primary);
+  }
+
+  .card {
+    @apply p-5 rounded-md bg-white border;
+  }
+
+  .table-container {
+    @apply border rounded-lg mt-5 shadow overflow-x-auto bg-white;
+  }
+
+  .table-filter {
+    @apply flex flex-col lg:flex-row gap-5 rounded-lg p-3 shadow overflow-x-auto border bg-white;
+  }
+
+.sidebar {
+  background-image: url('../assets/sidemenu-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  @apply fixed h-full w-72 p-5 shadow flex flex-col transform -translate-x-72 
+         lg:translate-x-0 transition-transform text-white;
+}
+
+
+}
